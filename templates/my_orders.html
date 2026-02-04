@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="mb-4">📦 My Orders</h2>
+
+{% if orders %}
+<div class="table-responsive">
+<table class="table align-middle">
+    <thead class="table-light">
+        <tr>
+            <th>Product</th>
+            <th class="text-center">Quantity</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td><strong>{{ order.product.name }}</strong></td>
+            <td class="text-center">{{ order.quantity }}</td>
+
+            <td>
+                {% if order.status == 'PENDING' %}
+                    <span class="badge bg-warning text-dark">Pending</span>
+                {% elif order.status == 'ACCEPTED' %}
+                    <span class="badge bg-primary">Accepted</span>
+                {% elif order.status == 'SHIPPED' %}
+                    <span class="badge bg-info text-dark">Shipped</span>
+                {% elif order.status == 'DELIVERED' %}
+                    <span class="badge bg-success">Delivered</span>
+                {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                {% endif %}
+            </td>
+
+            <td>{{ order.created_at|date:"d M Y, h:i A" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    You have not placed any orders yet.
+</div>
+{% endif %}
+
+{% endblock %}

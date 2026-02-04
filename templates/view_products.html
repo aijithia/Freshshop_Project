@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-center mb-4">🛍️ FreshShop Products</h2>
+
+<form method="GET" class="d-flex mb-4">
+    <input
+        type="text"
+        name="q"
+        class="form-control me-2"
+        placeholder="Search products..."
+        value="{{ query|default:'' }}"
+    >
+    <button class="btn btn-primary">Search</button>
+</form>
+
+<div class="row">
+    {% for product in products %}
+    <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card h-100 product-card">
+            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+
+            <div class="card-body text-center">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text text-muted">{{ product.description }}</p>
+                <p class="fw-bold fs-5 text-success">₹{{ product.price }}</p>
+
+                <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary w-100">
+                    Add to Cart
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+        <p class="text-center">No products found.</p>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+<div class="d-flex justify-content-center mt-4">
+    {% if products.has_previous %}
+        <a class="btn btn-outline-secondary me-2" href="?page={{ products.previous_page_number }}">Previous</a>
+    {% endif %}
+
+    <span class="align-self-center">
+        Page {{ products.number }} of {{ products.paginator.num_pages }}
+    </span>
+
+    {% if products.has_next %}
+        <a class="btn btn-outline-secondary ms-2" href="?page={{ products.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+
+{% endblock %}
